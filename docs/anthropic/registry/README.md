@@ -14,4 +14,4 @@ Attributes defined in the `anthropic` namespace. Application developers are enco
 | <a id="anthropic-request-thinking-display" href="#anthropic-request-thinking-display">`anthropic.request.thinking.display`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Controls whether thinking blocks in the response carry reasoning text. [1] | `summarized`; `omitted` |
 
 
-**[1] `anthropic.request.thinking.display`:** The value SHOULD be the exact string value sent in the [`thinking.display`](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display) request parameter.
+**[1] `anthropic.request.thinking.display`:** The value SHOULD be the exact string value sent in the [`thinking.display`](https://platform.claude.com/docs/en/build-with-claude/thinking#show-a-summary-of-the-thinking) request parameter.
