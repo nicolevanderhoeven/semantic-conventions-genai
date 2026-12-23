@@ -312,6 +312,7 @@ def run_chat_reference(client):
         "gen_ai.operation.name": "chat",
         "gen_ai.provider.name": "openai",
         "gen_ai.request.model": request_model,
+        "openai.api.type": "chat_completions",
     }
     if host:
         span_attributes["server.address"] = host
@@ -493,7 +494,10 @@ def run_chat_parse_error_reference():
         )
     )
     host, port = mock_server_host_port(MOCK_BASE_URL)
-    span_attributes = usage_metric_attributes(request_model, None, host, port)
+    span_attributes = {
+        **usage_metric_attributes(request_model, None, host, port),
+        "openai.api.type": "chat_completions",
+    }
     with (
         openai.OpenAI(
             base_url=MOCK_BASE_URL,
@@ -1029,6 +1033,7 @@ def run_chat_streaming_reference(client, *, close_early=False):
         "gen_ai.operation.name": "chat",
         "gen_ai.provider.name": "openai",
         "gen_ai.request.model": request_model,
+        "openai.api.type": "chat_completions",
         "gen_ai.request.stream": True,
     }
     if host:
@@ -1478,6 +1483,7 @@ def run_chat_tool_call_reference(client):
         "gen_ai.operation.name": "chat",
         "gen_ai.provider.name": "openai",
         "gen_ai.request.model": request_model,
+        "openai.api.type": "chat_completions",
     }
     if host:
         span_attributes_3["server.address"] = host
@@ -1570,6 +1576,7 @@ def run_chat_with_document_input_reference(client):
         "gen_ai.operation.name": "chat",
         "gen_ai.provider.name": "openai",
         "gen_ai.request.model": request_model,
+        "openai.api.type": "chat_completions",
     }
     if host:
         span_attributes_doc["server.address"] = host
@@ -1646,12 +1653,15 @@ def run_chat_image_reference(client):
         "gen_ai.operation.name": "chat",
         "gen_ai.provider.name": "openai",
         "gen_ai.request.model": request_model,
+        "openai.api.type": "chat_completions",
     }
     if host:
         span_attributes_img["server.address"] = host
     if port is not None:
         span_attributes_img["server.port"] = port
-    with _reference_tracer.start_as_current_span("chat gpt-4o-mini", attributes=span_attributes_img) as span:
+    with _reference_tracer.start_as_current_span(
+        "chat gpt-4o-mini", kind=SpanKind.CLIENT, attributes=span_attributes_img
+    ) as span:
         span.set_attribute("gen_ai.input.messages", input_messages)
         resp = client.chat.completions.create(
             model=request_model,
@@ -1710,6 +1720,7 @@ def run_chat_audio_reference(client):
         "gen_ai.operation.name": "chat",
         "gen_ai.provider.name": "openai",
         "gen_ai.request.model": request_model,
+        "openai.api.type": "chat_completions",
     }
     if host:
         span_attributes["server.address"] = host
@@ -1724,7 +1735,9 @@ def run_chat_audio_reference(client):
             ],
         }
     ]
-    with _reference_tracer.start_as_current_span("chat gpt-4o-audio-preview", attributes=span_attributes) as span:
+    with _reference_tracer.start_as_current_span(
+        "chat gpt-4o-audio-preview", kind=SpanKind.CLIENT, attributes=span_attributes
+    ) as span:
         resp = client.chat.completions.create(
             model=request_model,
             modalities=["text", "audio"],
@@ -1891,6 +1904,7 @@ def run_responses_with_prompt_template_reference(client):
         "gen_ai.request.model": request_model,
         "gen_ai.prompt.name": prompt_id,
         "gen_ai.prompt.version": prompt_version,
+        "openai.api.type": "responses",
     }
     if host:
         span_attributes["server.address"] = host
